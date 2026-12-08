@@ -1080,7 +1080,25 @@ renderHabits();
 updateHome();
 
 updateClock();
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(section => {
+      section.classList.add("hidden");
+    });
 
+    const page = document.getElementById(button.dataset.tab);
+
+    if (page) {
+      page.classList.remove("hidden");
+    }
+
+    document.querySelectorAll("nav button").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+  });
+});
 </script>
 
 </body>
