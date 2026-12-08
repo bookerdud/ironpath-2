@@ -14,6 +14,58 @@
 
 <style>
 
+/* IRONPATH ANIMATED EXERCISES */
+.demo-box {
+  background: #242424;
+  border: 1px solid #555;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 12px 0;
+  text-align: center;
+}
+.demo-box svg {
+  width: 100%;
+  max-width: 280px;
+  height: 210px;
+}
+.stick {
+  fill: none;
+  stroke: #f5bd35;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo-floor {
+  stroke: #888;
+  stroke-width: 3;
+}
+.demo-push { animation: pushMove 2s ease-in-out infinite; }
+.demo-squat { animation: squatMove 2s ease-in-out infinite; }
+.demo-curl { animation: curlMove 2s ease-in-out infinite; }
+.demo-bench { animation: benchMove 2s ease-in-out infinite; }
+.demo-pull { animation: pullMove 2s ease-in-out infinite; }
+
+@keyframes pushMove {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(17px); }
+}
+@keyframes squatMove {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(24px); }
+}
+@keyframes curlMove {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(-55deg); }
+}
+@keyframes benchMove {
+  0%,100% { transform: translateY(8px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pullMove {
+  0%,100% { transform: translateY(-12px); }
+  50% { transform: translateY(13px); }
+}
+
 :root {
 
   --gold:#f5bd35;
