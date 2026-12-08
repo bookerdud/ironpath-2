@@ -219,7 +219,7 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
   <button data-tab="timer">Timer</button>
 <button data-tab="progress">Progress</button>
 </nav>
-
+<button data-tab="calendar">Calendar</button>
 <!-- HOME -->
 
 <section id="home" class="tab">
@@ -526,7 +526,15 @@ footer{text-align:center;color:#777;padding:20px;font-size:12px}
 </section>
 <section id="progress" class="tab hidden">
   <h2>My Progress</h2>
+<section id="calendar" class="tab hidden">
+  <h2>Workout Calendar</h2>
 
+  <div class="card">
+    <h3 id="calendarMonth"></h3>
+    <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;"></div>
+    <p>🟡 = Workout completed</p>
+  </div>
+</section>
   <div class="card">
     <h3>Workout Progress</h3>
     <p>Completed workouts: <strong id="progressWorkouts">0</strong></p>
@@ -1059,7 +1067,54 @@ function updateHome() {
 
 }
 
-function escapeText(value) {
+function escapeText(value) {afunction renderCalendar() {
+  const grid = document.getElementById("calendarGrid");
+  const heading = document.getElementById("calendarMonth");
+
+  if (!grid || !heading) return;
+
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+
+  heading.textContent = today.toLocaleString("default", {
+    month: "long",
+    year: "numeric"
+  });
+
+  grid.innerHTML = "";
+
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day => {
+    grid.innerHTML += `<strong>${day}</strong>`;
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.innerHTML += "<span></span>";
+  }
+
+  const workouts = JSON.parse(
+    localStorage.getItem("ip_workouts") || "[]"
+  );
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const dateKey = date.toDateString();
+
+    const completed = workouts.some(workout =>
+      new Date(workout.date).toDateString() === dateKey
+    );
+
+    grid.innerHTML += `
+      <div style="padding:8px;border-radius:8px;background:${completed ? '#d4a017' : '#333'}">
+        ${day}
+      </div>`;
+  }
+}
+
+renderCalendar();
 
   return String(value).replace(/[&<>"']/g,ch=>({
 
