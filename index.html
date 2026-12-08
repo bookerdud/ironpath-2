@@ -10,61 +10,131 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="theme-color" content="#101010">
-
 <title>IRONPATH 2.0</title>
 
 <style>
 
+:root {
+
+  --gold:#f5bd35;
+
+  --bg:#101010;
+
+  --panel:#1b1b1b;
+
+  --muted:#aaa;
+
+  --white:#f7f7f7;
+
+}
+
 *{box-sizing:border-box}
 
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+body{
 
-header{padding:25px 20px;background:#171717;border-bottom:1px solid #b89542}
+  margin:0;background:var(--bg);color:var(--white);
 
-.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+  font-family:Arial,sans-serif;padding-bottom:35px
 
-.gold{color:#d6ad55}
+}
 
-.sub{color:#999;font-size:12px;letter-spacing:2px;margin-top:5px}
+header{
 
-main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
+  padding:22px 18px;background:#171717;border-bottom:1px solid #333;
 
-h2{font-size:21px;margin-top:28px}
+  display:flex;justify-content:space-between;align-items:center
 
-h3{margin:0 0 8px}
+}
 
-.card{background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:17px;margin:12px 0}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
 
-.welcome{background:linear-gradient(135deg,#292216,#171717);border-color:#a88943}
+.logo span{color:var(--gold)}
 
-button{background:#c49b45;color:#111;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer}
+header small{color:var(--muted)}
 
-button:active{opacity:.7}
+main{max-width:850px;margin:auto;padding:16px}
 
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid #444;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
 
-.tabs button{background:transparent;color:#ccc;padding:8px 5px;font-size:12px}
+nav button,.btn{
 
-.tabs button.active{color:#e0b85f}
+  background:#292929;color:white;border:1px solid #444;
 
-.page{display:none}.page.active{display:block}
+  padding:11px 15px;border-radius:10px;font-weight:bold;cursor:pointer
 
-.muted{color:#aaa;font-size:13px}
+}
 
-.exercise{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #333;padding:12px 0}
+nav button.active,.btn.primary{background:var(--gold);color:#111;border-color:var(--gold)}
 
-.exercise:last-child{border:0}
+.panel{
 
-.check{accent-color:#c49b45;width:19px;height:19px}
+  background:var(--panel);border:1px solid #333;border-radius:15px;
 
-input,select,textarea{background:#292929;color:white;border:1px solid #555;border-radius:8px;padding:11px;width:100%;margin:6px 0 12px}
+  padding:17px;margin:12px 0
 
-label{font-size:13px;color:#ccc}
+}
 
-.stat{font-size:25px;font-weight:bold;color:#d6ad55}
+h1{font-size:27px;margin:8px 0}
 
-img.preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:10px}
+h2{font-size:20px;margin-top:5px}
+
+h3{margin:8px 0}
+
+p,.muted{color:var(--muted);line-height:1.5}
+
+.gold{color:var(--gold)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+.stat{background:#252525;padding:15px;border-radius:12px}
+
+.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:5px}
+
+input,select,textarea{
+
+  width:100%;background:#111;color:white;border:1px solid #444;
+
+  border-radius:9px;padding:12px;margin:6px 0 12px;font:inherit
+
+}
+
+textarea{min-height:75px;resize:vertical}
+
+label{font-size:14px;color:#ddd}
+
+button{font:inherit}
+
+button:disabled{opacity:.5}
+
+.exercise{
+
+  background:#252525;padding:13px;border-radius:11px;margin:9px 0
+
+}
+
+.exercise p{margin:6px 0}
+
+.exercise button{margin-top:7px}
+
+.tag{font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+
+.hidden{display:none!important}
+
+.timer{text-align:center;padding:20px}
+
+#clock{font-size:54px;font-weight:900;color:var(--gold);margin:15px}
+
+.photo{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px}
+
+.entry{border-top:1px solid #383838;padding:12px 0}
+
+.checkrow{display:flex;align-items:center;gap:10px;margin:12px 0}
+
+.checkrow input{width:auto;margin:0;accent-color:var(--gold)}
+
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}header small{display:none}}
 
 </style>
 
@@ -74,397 +144,791 @@ img.preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;marg
 
 <header>
 
- <div class="logo">IRON<span class="gold">PATH</span></div>
+  <div class="logo">IRON<span>PATH</span> 2.0</div>
 
- <div class="sub">TRAIN SMARTER. BUILD STRONGER.</div>
+  <small>BUILD GOOD HABITS. GET STRONGER.</small>
 
 </header>
 
 <main>
 
-<section id="home" class="page active">
+<nav>
 
- <div class="card welcome">
+  <button class="active" data-tab="home">Home</button>
 
-  <p class="gold">WELCOME TO IRONPATH 2.0</p>
+  <button data-tab="workouts">Workouts</button>
 
-  <h2>YOUR FITNESS JOURNEY STARTS HERE.</h2>
+  <button data-tab="custom">My Plan</button>
 
-  <p class="muted">Build strength. Stay consistent. Keep improving.</p>
+  <button data-tab="food">Food Journal</button>
 
-  <button onclick="showPage('workouts')">Explore workouts →</button>
+  <button data-tab="activity">Activity</button>
 
- </div>
-
- <h2>YOUR DAILY DASHBOARD</h2>
-
- <div class="card">
-
-  <div class="stat" id="completed">0 / 4</div>
-
-  <p class="muted">Daily healthy habits completed</p>
-
-  <div id="dailyHabits"></div>
-
- </div>
-
- <div class="card">
-
-  <h3>Today's reminder</h3>
-
-  <p class="muted">Focus on good form, enough rest, and enjoying the process.</p>
-
- </div>
-
-</section>
-
-<section id="workouts" class="page">
-
- <h2>WORKOUT LIBRARY</h2>
-
- <p class="muted">Choose a workout and practice good form.</p>
-
- <div class="card">
-
-  <h3 class="gold">UPPER BODY</h3>
-
-  <div id="upper"></div>
-
- </div>
-
- <div class="card">
-
-  <h3 class="gold">LOWER BODY</h3>
-
-  <div id="lower"></div>
-
- </div>
-
- <div class="card">
-
-  <h3 class="gold">FULL BODY</h3>
-
-  <div id="full"></div>
-
- </div>
-
-</section>
-
-<section id="nutrition" class="page">
-
- <h2>FOOD JOURNAL</h2>
-
- <div class="card">
-
-  <h3>Log a meal 🍎</h3>
-
-  <label>What did you eat?</label>
-
-  <input id="mealName" placeholder="Example: Chicken and rice">
-
-  <label>Add a food picture</label>
-
-  <input type="file" id="mealPhoto" accept="image/*">
-
-  <img id="preview" class="preview" style="display:none">
-
-  <button onclick="saveMeal()">Save meal</button>
-
- </div>
-
- <h3>Your food journal</h3>
-
- <div id="mealList"></div>
-
-</section>
-
-<section id="progress" class="page">
-
- <h2>YOUR PROGRESS</h2>
-
- <div class="card">
-
-  <div class="stat" id="workoutCount">0</div>
-
-  <p class="muted">Workouts completed</p>
-
- </div>
-
- <div class="card">
-
-  <h3>Workout history</h3>
-
-  <div id="history">No workouts logged yet.</div>
-
- </div>
-
- <div class="card">
-
-  <h3>Remember</h3>
-
-  <p class="muted">Progress also means learning new movements, building confidence, and staying consistent. Rest days matter too!</p>
-
- </div>
-
-</section>
-
-<section id="profile" class="page">
-
- <h2>YOUR PROFILE</h2>
-
- <div class="card">
-
-  <h3>Personal settings</h3>
-
-  <label>Your name</label>
-
-  <input id="username" placeholder="Enter your name">
-
-  <label>Favorite workout type</label>
-
-  <select id="favorite">
-
-   <option>Full body</option>
-
-   <option>Upper body</option>
-
-   <option>Lower body</option>
-
-  </select>
-
-  <button onclick="saveProfile()">Save profile</button>
-
-  <p class="muted" id="profileMessage"></p>
-
- </div>
-
-</section>
-
-</main>
-
-<nav class="tabs">
-
- <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
-
- <button onclick="showPage('workouts',this)">🏋️<br>Workouts</button>
-
- <button onclick="showPage('nutrition',this)">🍎<br>Food</button>
-
- <button onclick="showPage('progress',this)">📈<br>Progress</button>
-
- <button onclick="showPage('profile',this)">👤<br>Profile</button>
+  <button data-tab="timer">Timer</button>
 
 </nav>
 
+<!-- HOME -->
+
+<section id="home" class="tab">
+
+  <h1>Welcome to <span class="gold">IRONPATH.</span></h1>
+
+  <p>Keep track of your workouts, meals, and daily progress.</p>
+
+  <div class="grid">
+
+    <div class="stat">Workouts completed<strong id="workoutCount">0</strong></div>
+
+    <div class="stat">Activities logged<strong id="activityCount">0</strong></div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Today's habits</h2>
+
+    <p>Small habits can make a big difference.</p>
+
+    <div id="homeHabits"></div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Quick start</h2>
+
+    <button class="btn primary" onclick="showTab('workouts')">Find a workout</button>
+
+    <button class="btn" onclick="showTab('food')">Add a meal</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Today's reminder</h2>
+
+    <p>Focus on good form, take rest days, eat regular balanced meals, and give yourself time to improve. You don't need to compare your progress to anyone else's.</p>
+
+  </div>
+
+</section>
+
+<!-- WORKOUTS -->
+
+<section id="workouts" class="tab hidden">
+
+  <h1>Workout Library</h1>
+
+  <p>Choose exercises that match your experience and use a weight you can control safely.</p>
+
+  <input id="exerciseSearch" placeholder="Search exercises..." oninput="renderExercises()">
+
+  <select id="category" onchange="renderExercises()">
+
+    <option value="All">All muscle groups</option>
+
+    <option>Chest</option><option>Back</option><option>Legs</option>
+
+    <option>Shoulders</option><option>Arms</option><option>Core</option>
+
+    <option>Cardio</option>
+
+  </select>
+
+  <div id="exerciseList"></div>
+
+</section>
+
+<!-- CUSTOM PLAN -->
+
+<section id="custom" class="tab hidden">
+
+  <h1>Build Your Workout</h1>
+
+  <p>Create a simple plan using exercises from the library.</p>
+
+  <div class="panel">
+
+    <label for="planName">Workout name</label>
+
+    <input id="planName" placeholder="Example: Upper Body Day">
+
+    <label for="planExercise">Choose an exercise</label>
+
+    <select id="planExercise"></select>
+
+    <button class="btn" onclick="addToPlan()">Add exercise</button>
+
+    <h3>Your workout</h3>
+
+    <div id="planList"><p class="muted">No exercises added yet.</p></div>
+
+    <button class="btn primary" onclick="savePlan()">Save workout</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Saved workouts</h2>
+
+    <div id="savedPlans"></div>
+
+  </div>
+
+</section>
+
+<!-- FOOD JOURNAL -->
+
+<section id="food" class="tab hidden">
+
+  <h1>Food Journal</h1>
+
+  <p>Save pictures and notes about meals and snacks. No calorie counting needed.</p>
+
+  <div class="panel">
+
+    <label for="mealName">What did you eat?</label>
+
+    <input id="mealName" placeholder="Example: Chicken, rice, and vegetables">
+
+    <label for="mealType">Meal type</label>
+
+    <select id="mealType">
+
+      <option>Breakfast</option><option>Lunch</option>
+
+      <option>Dinner</option><option>Snack</option>
+
+    </select>
+
+    <label for="mealNotes">Notes (optional)</label>
+
+    <textarea id="mealNotes" placeholder="What did you like about it?"></textarea>
+
+    <label for="mealPhoto">Add a food picture (optional)</label>
+
+    <input id="mealPhoto" type="file" accept="image/*">
+
+    <button class="btn primary" onclick="saveMeal()">Save meal</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>My meals</h2>
+
+    <div id="mealList"></div>
+
+  </div>
+
+</section>
+
+<!-- ACTIVITY -->
+
+<section id="activity" class="tab hidden">
+
+  <h1>Daily Activity</h1>
+
+  <p>Record movement, sports, and other activities you enjoy.</p>
+
+  <div class="panel">
+
+    <label for="activityName">Activity</label>
+
+    <input id="activityName" placeholder="Example: Basketball practice">
+
+    <label for="activityDuration">How long? (minutes)</label>
+
+    <input id="activityDuration" type="number" min="1" max="600" placeholder="Example: 30">
+
+    <label for="activityNotes">Notes</label>
+
+    <textarea id="activityNotes" placeholder="How did it go?"></textarea>
+
+    <button class="btn primary" onclick="saveActivity()">Save activity</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Activity history</h2>
+
+    <div id="activityList"></div>
+
+  </div>
+
+</section>
+
+<!-- TIMER -->
+
+<section id="timer" class="tab hidden">
+
+  <h1>Workout Timer</h1>
+
+  <div class="panel timer">
+
+    <p>REST TIMER</p>
+
+    <div id="clock">01:00</div>
+
+    <button class="btn" onclick="setTimer(30)">30 sec</button>
+
+    <button class="btn" onclick="setTimer(60)">60 sec</button>
+
+    <button class="btn" onclick="setTimer(90)">90 sec</button>
+
+    <button class="btn" onclick="setTimer(120)">2 min</button>
+
+    <p id="timerStatus">Ready when you are.</p>
+
+    <button class="btn primary" onclick="startTimer()">Start</button>
+
+    <button class="btn" onclick="pauseTimer()">Pause</button>
+
+    <button class="btn" onclick="resetTimer()">Reset</button>
+
+  </div>
+
+</section>
+
+<footer>IRONPATH 2.0 · Your progress is your own.</footer>
+
+</main>
+
 <script>
 
-const workouts={
+const exercises = [
 
- upper:[
+ {n:"Push-ups",c:"Chest",d:"Start in a straight plank. Lower your chest with control, then push back up. Use a wall or bench variation if needed."},
 
- ["Push-ups","3 sets of 8–12"],
+ {n:"Bench Press",c:"Chest",d:"Keep your feet planted and wrists steady. Lower the bar with control. Use a spotter and a manageable weight."},
 
- ["Chest press machine","2 sets of 8–12"],
+ {n:"Dumbbell Chest Press",c:"Chest",d:"Lie on a bench with dumbbells. Press upward smoothly, then lower with control."},
 
- ["Lat pulldown","2 sets of 8–12"],
+ {n:"Chest Fly",c:"Chest",d:"Use light dumbbells. Keep a slight bend in your elbows and move slowly."},
 
- ["Seated row","2 sets of 8–12"],
+ {n:"Lat Pulldown",c:"Back",d:"Hold the bar comfortably. Pull toward your upper chest without swinging your body."},
 
- ["Shoulder press","2 sets of 8–10"]
+ {n:"Seated Cable Row",c:"Back",d:"Sit tall, pull the handle toward your torso, and slowly return."},
 
- ],
+ {n:"Dumbbell Row",c:"Back",d:"Support yourself on a bench. Pull the dumbbell toward your hip without twisting."},
 
- lower:[
+ {n:"Assisted Pull-up",c:"Back",d:"Use an assisted machine. Pull yourself upward smoothly and lower slowly."},
 
- ["Bodyweight squats","2 sets of 10"],
+ {n:"Bodyweight Squat",c:"Legs",d:"Stand with feet about shoulder-width apart. Sit your hips back and stand up smoothly."},
 
- ["Leg press","2 sets of 10"],
+ {n:"Goblet Squat",c:"Legs",d:"Hold one dumbbell close to your chest. Squat with control and keep your chest lifted."},
 
- ["Hamstring curl","2 sets of 10"],
+ {n:"Leg Press",c:"Legs",d:"Keep your back against the pad. Lower the platform only as far as is comfortable."},
 
- ["Calf raises","2 sets of 12"]
+ {n:"Leg Curl",c:"Legs",d:"Adjust the machine and curl your legs smoothly. Avoid jerking the weight."},
 
- ],
+ {n:"Leg Extension",c:"Legs",d:"Sit against the pad and extend your knees smoothly. Use a comfortable range."},
 
- full:[
+ {n:"Walking Lunges",c:"Legs",d:"Step forward, lower with control, and push back to standing. Keep your balance."},
 
- ["Goblet squat","2 sets of 10"],
+ {n:"Calf Raises",c:"Legs",d:"Rise onto your toes, pause, and lower slowly."},
 
- ["Chest press machine","2 sets of 10"],
+ {n:"Dumbbell Shoulder Press",c:"Shoulders",d:"Press light dumbbells overhead without arching your back."},
 
- ["Seated row","2 sets of 10"],
+ {n:"Lateral Raises",c:"Shoulders",d:"Raise light dumbbells out to your sides. Stop around shoulder height."},
 
- ["Plank","2 comfortable holds"]
+ {n:"Front Raises",c:"Shoulders",d:"Lift light dumbbells in front of you with control."},
 
- ]
+ {n:"Face Pulls",c:"Shoulders",d:"Pull the cable rope toward your face with elbows out. Keep the movement controlled."},
 
-};
+ {n:"Bicep Curls",c:"Arms",d:"Keep your elbows near your sides. Curl the dumbbells without swinging."},
 
-function get(key, fallback){
+ {n:"Hammer Curls",c:"Arms",d:"Hold dumbbells with palms facing inward. Curl smoothly."},
 
- try{return JSON.parse(localStorage.getItem(key))??fallback}
+ {n:"Tricep Pushdown",c:"Arms",d:"Keep your elbows close to your body and press the cable down."},
 
- catch{return fallback}
+ {n:"Overhead Tricep Extension",c:"Arms",d:"Use a light weight. Bend and straighten your elbows without forcing the movement."},
 
-}
+ {n:"Plank",c:"Core",d:"Keep your body in a straight line and breathe normally. Stop when your form changes."},
 
-function set(key,value){localStorage.setItem(key,JSON.stringify(value))}
+ {n:"Dead Bug",c:"Core",d:"Lie on your back. Slowly extend opposite arm and leg while keeping your back steady."},
 
-function showPage(id,button){
+ {n:"Bird Dog",c:"Core",d:"On hands and knees, extend opposite arm and leg. Keep your hips level."},
 
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ {n:"Crunches",c:"Core",d:"Lift your shoulders gently using your core. Avoid pulling on your neck."},
 
- document.getElementById(id).classList.add('active');
+ {n:"Stationary Bike",c:"Cardio",d:"Pedal at a comfortable pace and adjust resistance to your fitness level."},
 
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ {n:"Treadmill Walk",c:"Cardio",d:"Walk at a pace where you can maintain control and breathe comfortably."},
 
- if(button)button.classList.add('active');
+ {n:"Elliptical",c:"Cardio",d:"Move smoothly and choose a comfortable resistance."},
 
- else document.querySelectorAll('.tabs button')[['home','workouts','nutrition','progress','profile'].indexOf(id)].classList.add('active');
+ {n:"Jumping Jacks",c:"Cardio",d:"Jump or step your feet out while raising your arms. Move at a comfortable pace."}
 
-}
+];
 
-function renderWorkouts(){
+let plan = [];
 
- Object.entries(workouts).forEach(([group,items])=>{
+let timerSeconds = 60;
 
-  document.getElementById(group).innerHTML=items.map(([name,sets])=>
+let timerRemaining = 60;
 
-   `<div class="exercise"><div><b>${name}</b><div class="muted">${sets}</div></div><button onclick="logWorkout('${name.replace(/'/g,"")}')">Done</button></div>`
+let timerInterval = null;
 
-  ).join('');
+function getData(key, fallback) {
 
- });
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
 
-}
-
-function logWorkout(name){
-
- let history=get('history',[]);
-
- history.unshift({name,date:new Date().toLocaleDateString()});
-
- set('history',history);
-
- renderProgress();
-
- alert(name+' added to your workout history!');
+  catch(e) { return fallback; }
 
 }
 
-function renderProgress(){
+function putData(key, value) {
 
- let history=get('history',[]);
+  try { localStorage.setItem(key, JSON.stringify(value)); }
 
- document.getElementById('workoutCount').textContent=history.length;
-
- document.getElementById('history').innerHTML=history.length?
-
- history.map(h=>`<div class="exercise"><b>${h.name}</b><span class="muted">${h.date}</span></div>`).join(''):
-
- 'No workouts logged yet.';
+  catch(e) { alert("Your browser storage is full. Try removing some saved photos."); }
 
 }
 
-const habits=['Get some movement','Drink water regularly','Eat balanced meals','Get enough rest'];
+function showTab(id) {
 
-function renderHabits(){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
 
- let checked=get('habits',{});
+  document.getElementById(id).classList.remove("hidden");
 
- document.getElementById('dailyHabits').innerHTML=habits.map((h,i)=>
+  document.querySelectorAll("nav button").forEach(b=>{
 
- `<div class="exercise"><label>${h}</label><input class="check" type="checkbox" ${checked[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"></div>`
+    b.classList.toggle("active", b.dataset.tab===id);
 
- ).join('');
+  });
 
- document.getElementById('completed').textContent=Object.values(checked).filter(Boolean).length+' / 4';
+  if(id==="custom") renderPlans();
 
-}
+  if(id==="food") renderMeals();
 
-function toggleHabit(i,value){
-
- let checked=get('habits',{});
-
- checked[i]=value;set('habits',checked);renderHabits();
+  if(id==="activity") renderActivities();
 
 }
 
-document.getElementById('mealPhoto').addEventListener('change',e=>{
+document.querySelectorAll("nav button").forEach(b=>{
 
- let file=e.target.files[0];
-
- if(file){
-
- let img=document.getElementById('preview');
-
- img.src=URL.createObjectURL(file);
-
- img.style.display='block';
-
- }
+  b.addEventListener("click",()=>showTab(b.dataset.tab));
 
 });
 
-function saveMeal(){
+function renderExercises() {
 
- let name=document.getElementById('mealName').value.trim();
+  const search = document.getElementById("exerciseSearch").value.toLowerCase();
 
- if(!name){alert('Enter your meal first.');return}
+  const category = document.getElementById("category").value;
 
- let meals=get('meals',[]);
+  const filtered = exercises.filter(e=>
 
- meals.unshift({name,date:new Date().toLocaleDateString()});
+    e.n.toLowerCase().includes(search) &&
 
- set('meals',meals);
+    (category==="All" || e.c===category)
 
- document.getElementById('mealName').value='';
+  );
 
- renderMeals();
+  document.getElementById("exerciseList").innerHTML = filtered.map(e=>`
 
- alert('Meal saved!');
+    <div class="exercise">
 
-}
+      <div class="tag">${e.c}</div>
 
-function renderMeals(){
+      <h3>${e.n}</h3>
 
- let meals=get('meals',[]);
+      <p>${e.d}</p>
 
- document.getElementById('mealList').innerHTML=meals.length?
+    </div>
 
- meals.map(m=>`<div class="card"><b>${m.name}</b><p class="muted">${m.date}</p></div>`).join(''):
-
- '<p class="muted">Your meals will appear here.</p>';
+  `).join("") || "<p>No exercises found.</p>";
 
 }
 
-function saveProfile(){
+function setupPlanOptions() {
 
- set('profile',{name:document.getElementById('username').value,favorite:document.getElementById('favorite').value});
+  document.getElementById("planExercise").innerHTML =
 
- document.getElementById('profileMessage').textContent='Profile saved!';
-
-}
-
-function loadProfile(){
-
- let p=get('profile',{});
-
- document.getElementById('username').value=p.name||'';
-
- document.getElementById('favorite').value=p.favorite||'Full body';
+    exercises.map((e,i)=>`<option value="${i}">${e.n} — ${e.c}</option>`).join("");
 
 }
 
-renderWorkouts();
+function addToPlan() {
 
-renderHabits();
+  const e = exercises[Number(document.getElementById("planExercise").value)];
+
+  if(e) { plan.push(e); renderPlanList(); }
+
+}
+
+function removeFromPlan(index) {
+
+  plan.splice(index,1); renderPlanList();
+
+}
+
+function renderPlanList() {
+
+  const el=document.getElementById("planList");
+
+  el.innerHTML=plan.length ? plan.map((e,i)=>`
+
+    <div class="entry">${e.n} <button class="btn" onclick="removeFromPlan(${i})">Remove</button></div>
+
+  `).join("") : "<p class='muted'>No exercises added yet.</p>";
+
+}
+
+function savePlan() {
+
+  const name=document.getElementById("planName").value.trim() || "My Workout";
+
+  if(!plan.length) { alert("Add at least one exercise first."); return; }
+
+  const plans=getData("ip_plans",[]);
+
+  plans.push({name,items:plan.map(e=>e.n)});
+
+  putData("ip_plans",plans);
+
+  plan=[]; renderPlanList(); renderPlans();
+
+  alert("Workout saved!");
+
+}
+
+function renderPlans() {
+
+  const plans=getData("ip_plans",[]);
+
+  document.getElementById("savedPlans").innerHTML=plans.length ? plans.map((p,i)=>`
+
+    <div class="entry">
+
+      <h3>${escapeText(p.name)}</h3>
+
+      <p>${p.items.map(escapeText).join(", ")}</p>
+
+      <button class="btn primary" onclick="completePlan(${i})">Mark completed</button>
+
+      <button class="btn" onclick="deletePlan(${i})">Delete</button>
+
+    </div>
+
+  `).join("") : "<p class='muted'>No saved workouts yet.</p>";
+
+}
+
+function completePlan(i) {
+
+  const plans=getData("ip_plans",[]);
+
+  if(!plans[i]) return;
+
+  const logs=getData("ip_workouts",[]);
+
+  logs.push({name:plans[i].name,date:new Date().toLocaleDateString()});
+
+  putData("ip_workouts",logs); updateHome();
+
+  alert("Nice work! Workout recorded.");
+
+}
+
+function deletePlan(i) {
+
+  const plans=getData("ip_plans",[]);
+
+  plans.splice(i,1); putData("ip_plans",plans); renderPlans();
+
+}
+
+function saveMeal() {
+
+  const name=document.getElementById("mealName").value.trim();
+
+  if(!name) { alert("Enter what you ate first."); return; }
+
+  const file=document.getElementById("mealPhoto").files[0];
+
+  const save=(photo)=>{
+
+    const meals=getData("ip_meals",[]);
+
+    meals.unshift({
+
+      name,type:document.getElementById("mealType").value,
+
+      notes:document.getElementById("mealNotes").value,
+
+      photo,date:new Date().toLocaleString()
+
+    });
+
+    putData("ip_meals",meals);
+
+    document.getElementById("mealName").value="";
+
+    document.getElementById("mealNotes").value="";
+
+    document.getElementById("mealPhoto").value="";
+
+    renderMeals();
+
+  };
+
+  if(!file) { save(""); return; }
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+
+    const img=new Image();
+
+    img.onload=()=>{
+
+      const canvas=document.createElement("canvas");
+
+      const scale=Math.min(600/img.width,600/img.height,1);
+
+      canvas.width=img.width*scale; canvas.height=img.height*scale;
+
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+
+      save(canvas.toDataURL("image/jpeg",0.65));
+
+    };
+
+    img.src=reader.result;
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+function renderMeals() {
+
+  const meals=getData("ip_meals",[]);
+
+  document.getElementById("mealList").innerHTML=meals.length ? meals.map((m,i)=>`
+
+    <div class="entry">
+
+      <div class="tag">${escapeText(m.type)} · ${escapeText(m.date)}</div>
+
+      <h3>${escapeText(m.name)}</h3>
+
+      <p>${escapeText(m.notes||"")}</p>
+
+      ${m.photo?`<img class="photo" src="${m.photo}" alt="Meal photo">`:""}
+
+      <br><button class="btn" onclick="deleteMeal(${i})">Delete</button>
+
+    </div>
+
+  `).join("") : "<p class='muted'>Your saved meals will show here.</p>";
+
+}
+
+function deleteMeal(i) {
+
+  const meals=getData("ip_meals",[]);
+
+  meals.splice(i,1); putData("ip_meals",meals); renderMeals();
+
+}
+
+function saveActivity() {
+
+  const name=document.getElementById("activityName").value.trim();
+
+  const duration=Number(document.getElementById("activityDuration").value);
+
+  if(!name || !duration || duration<1) {
+
+    alert("Enter an activity and its duration."); return;
+
+  }
+
+  const activities=getData("ip_activities",[]);
+
+  activities.unshift({
+
+    name,duration,notes:document.getElementById("activityNotes").value,
+
+    date:new Date().toLocaleString()
+
+  });
+
+  putData("ip_activities",activities);
+
+  document.getElementById("activityName").value="";
+
+  document.getElementById("activityDuration").value="";
+
+  document.getElementById("activityNotes").value="";
+
+  renderActivities(); updateHome();
+
+}
+
+function renderActivities() {
+
+  const items=getData("ip_activities",[]);
+
+  document.getElementById("activityList").innerHTML=items.length ? items.map((a,i)=>`
+
+    <div class="entry">
+
+      <div class="tag">${escapeText(a.date)}</div>
+
+      <h3>${escapeText(a.name)}</h3>
+
+      <p>${a.duration} minutes · ${escapeText(a.notes||"")}</p>
+
+      <button class="btn" onclick="deleteActivity(${i})">Delete</button>
+
+    </div>
+
+  `).join("") : "<p class='muted'>No activities recorded yet.</p>";
+
+}
+
+function deleteActivity(i) {
+
+  const items=getData("ip_activities",[]);
+
+  items.splice(i,1); putData("ip_activities",items);
+
+  renderActivities(); updateHome();
+
+}
+
+function setTimer(seconds) {
+
+  pauseTimer(); timerSeconds=seconds; timerRemaining=seconds; updateClock();
+
+  document.getElementById("timerStatus").textContent="Timer ready.";
+
+}
+
+function updateClock() {
+
+  const m=Math.floor(timerRemaining/60);
+
+  const s=timerRemaining%60;
+
+  document.getElementById("clock").textContent=
+
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+}
+
+function startTimer() {
+
+  if(timerInterval) return;
+
+  if(timerRemaining<=0) timerRemaining=timerSeconds;
+
+  document.getElementById("timerStatus").textContent="Timer running.";
+
+  timerInterval=setInterval(()=>{
+
+    timerRemaining--; updateClock();
+
+    if(timerRemaining<=0) {
+
+      pauseTimer();
+
+      document.getElementById("timerStatus").textContent="Rest time is up!";
+
+    }
+
+  },1000);
+
+}
+
+function pauseTimer() {
+
+  clearInterval(timerInterval); timerInterval=null;
+
+  if(timerRemaining>0) document.getElementById("timerStatus").textContent="Timer paused.";
+
+}
+
+function resetTimer() {
+
+  pauseTimer(); timerRemaining=timerSeconds; updateClock();
+
+  document.getElementById("timerStatus").textContent="Timer reset.";
+
+}
+
+const habits=["Drink water throughout the day","Eat regular balanced meals","Get enough sleep","Take time to rest and recover"];
+
+function renderHabits() {
+
+  const checked=getData("ip_habits",[]);
+
+  document.getElementById("homeHabits").innerHTML=habits.map((h,i)=>`
+
+    <label class="checkrow">
+
+      <input type="checkbox" ${checked.includes(i)?"checked":""} onchange="toggleHabit(${i},this.checked)">
+
+      ${h}
+
+    </label>
+
+  `).join("");
+
+}
+
+function toggleHabit(i,on) {
+
+  let checked=getData("ip_habits",[]);
+
+  checked=on?[...new Set([...checked,i])]:checked.filter(x=>x!==i);
+
+  putData("ip_habits",checked);
+
+}
+
+function updateHome() {
+
+  document.getElementById("workoutCount").textContent=getData("ip_workouts",[]).length;
+
+  document.getElementById("activityCount").textContent=getData("ip_activities",[]).length;
+
+}
+
+function escapeText(value) {
+
+  return String(value).replace(/[&<>"']/g,ch=>({
+
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+  }[ch]));
+
+}
+
+renderExercises();
+
+setupPlanOptions();
+
+renderPlanList();
+
+renderPlans();
 
 renderMeals();
 
-renderProgress();
+renderActivities();
 
-loadProfile();
+renderHabits();
+
+updateHome();
+
+updateClock();
 
 </script>
 
