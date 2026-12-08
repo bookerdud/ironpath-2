@@ -1,0 +1,473 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101010">
+
+<title>IRONPATH 2.0</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+
+header{padding:25px 20px;background:#171717;border-bottom:1px solid #b89542}
+
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+
+.gold{color:#d6ad55}
+
+.sub{color:#999;font-size:12px;letter-spacing:2px;margin-top:5px}
+
+main{padding:20px;max-width:650px;margin:auto;padding-bottom:100px}
+
+h2{font-size:21px;margin-top:28px}
+
+h3{margin:0 0 8px}
+
+.card{background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:17px;margin:12px 0}
+
+.welcome{background:linear-gradient(135deg,#292216,#171717);border-color:#a88943}
+
+button{background:#c49b45;color:#111;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer}
+
+button:active{opacity:.7}
+
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid #444;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+
+.tabs button{background:transparent;color:#ccc;padding:8px 5px;font-size:12px}
+
+.tabs button.active{color:#e0b85f}
+
+.page{display:none}.page.active{display:block}
+
+.muted{color:#aaa;font-size:13px}
+
+.exercise{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #333;padding:12px 0}
+
+.exercise:last-child{border:0}
+
+.check{accent-color:#c49b45;width:19px;height:19px}
+
+input,select,textarea{background:#292929;color:white;border:1px solid #555;border-radius:8px;padding:11px;width:100%;margin:6px 0 12px}
+
+label{font-size:13px;color:#ccc}
+
+.stat{font-size:25px;font-weight:bold;color:#d6ad55}
+
+img.preview{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-top:10px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">IRON<span class="gold">PATH</span></div>
+
+ <div class="sub">TRAIN SMARTER. BUILD STRONGER.</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+ <div class="card welcome">
+
+  <p class="gold">WELCOME TO IRONPATH 2.0</p>
+
+  <h2>YOUR FITNESS JOURNEY STARTS HERE.</h2>
+
+  <p class="muted">Build strength. Stay consistent. Keep improving.</p>
+
+  <button onclick="showPage('workouts')">Explore workouts →</button>
+
+ </div>
+
+ <h2>YOUR DAILY DASHBOARD</h2>
+
+ <div class="card">
+
+  <div class="stat" id="completed">0 / 4</div>
+
+  <p class="muted">Daily healthy habits completed</p>
+
+  <div id="dailyHabits"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3>Today's reminder</h3>
+
+  <p class="muted">Focus on good form, enough rest, and enjoying the process.</p>
+
+ </div>
+
+</section>
+
+<section id="workouts" class="page">
+
+ <h2>WORKOUT LIBRARY</h2>
+
+ <p class="muted">Choose a workout and practice good form.</p>
+
+ <div class="card">
+
+  <h3 class="gold">UPPER BODY</h3>
+
+  <div id="upper"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 class="gold">LOWER BODY</h3>
+
+  <div id="lower"></div>
+
+ </div>
+
+ <div class="card">
+
+  <h3 class="gold">FULL BODY</h3>
+
+  <div id="full"></div>
+
+ </div>
+
+</section>
+
+<section id="nutrition" class="page">
+
+ <h2>FOOD JOURNAL</h2>
+
+ <div class="card">
+
+  <h3>Log a meal 🍎</h3>
+
+  <label>What did you eat?</label>
+
+  <input id="mealName" placeholder="Example: Chicken and rice">
+
+  <label>Add a food picture</label>
+
+  <input type="file" id="mealPhoto" accept="image/*">
+
+  <img id="preview" class="preview" style="display:none">
+
+  <button onclick="saveMeal()">Save meal</button>
+
+ </div>
+
+ <h3>Your food journal</h3>
+
+ <div id="mealList"></div>
+
+</section>
+
+<section id="progress" class="page">
+
+ <h2>YOUR PROGRESS</h2>
+
+ <div class="card">
+
+  <div class="stat" id="workoutCount">0</div>
+
+  <p class="muted">Workouts completed</p>
+
+ </div>
+
+ <div class="card">
+
+  <h3>Workout history</h3>
+
+  <div id="history">No workouts logged yet.</div>
+
+ </div>
+
+ <div class="card">
+
+  <h3>Remember</h3>
+
+  <p class="muted">Progress also means learning new movements, building confidence, and staying consistent. Rest days matter too!</p>
+
+ </div>
+
+</section>
+
+<section id="profile" class="page">
+
+ <h2>YOUR PROFILE</h2>
+
+ <div class="card">
+
+  <h3>Personal settings</h3>
+
+  <label>Your name</label>
+
+  <input id="username" placeholder="Enter your name">
+
+  <label>Favorite workout type</label>
+
+  <select id="favorite">
+
+   <option>Full body</option>
+
+   <option>Upper body</option>
+
+   <option>Lower body</option>
+
+  </select>
+
+  <button onclick="saveProfile()">Save profile</button>
+
+  <p class="muted" id="profileMessage"></p>
+
+ </div>
+
+</section>
+
+</main>
+
+<nav class="tabs">
+
+ <button class="active" onclick="showPage('home',this)">⌂<br>Home</button>
+
+ <button onclick="showPage('workouts',this)">🏋️<br>Workouts</button>
+
+ <button onclick="showPage('nutrition',this)">🍎<br>Food</button>
+
+ <button onclick="showPage('progress',this)">📈<br>Progress</button>
+
+ <button onclick="showPage('profile',this)">👤<br>Profile</button>
+
+</nav>
+
+<script>
+
+const workouts={
+
+ upper:[
+
+ ["Push-ups","3 sets of 8–12"],
+
+ ["Chest press machine","2 sets of 8–12"],
+
+ ["Lat pulldown","2 sets of 8–12"],
+
+ ["Seated row","2 sets of 8–12"],
+
+ ["Shoulder press","2 sets of 8–10"]
+
+ ],
+
+ lower:[
+
+ ["Bodyweight squats","2 sets of 10"],
+
+ ["Leg press","2 sets of 10"],
+
+ ["Hamstring curl","2 sets of 10"],
+
+ ["Calf raises","2 sets of 12"]
+
+ ],
+
+ full:[
+
+ ["Goblet squat","2 sets of 10"],
+
+ ["Chest press machine","2 sets of 10"],
+
+ ["Seated row","2 sets of 10"],
+
+ ["Plank","2 comfortable holds"]
+
+ ]
+
+};
+
+function get(key, fallback){
+
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+
+ catch{return fallback}
+
+}
+
+function set(key,value){localStorage.setItem(key,JSON.stringify(value))}
+
+function showPage(id,button){
+
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+
+ if(button)button.classList.add('active');
+
+ else document.querySelectorAll('.tabs button')[['home','workouts','nutrition','progress','profile'].indexOf(id)].classList.add('active');
+
+}
+
+function renderWorkouts(){
+
+ Object.entries(workouts).forEach(([group,items])=>{
+
+  document.getElementById(group).innerHTML=items.map(([name,sets])=>
+
+   `<div class="exercise"><div><b>${name}</b><div class="muted">${sets}</div></div><button onclick="logWorkout('${name.replace(/'/g,"")}')">Done</button></div>`
+
+  ).join('');
+
+ });
+
+}
+
+function logWorkout(name){
+
+ let history=get('history',[]);
+
+ history.unshift({name,date:new Date().toLocaleDateString()});
+
+ set('history',history);
+
+ renderProgress();
+
+ alert(name+' added to your workout history!');
+
+}
+
+function renderProgress(){
+
+ let history=get('history',[]);
+
+ document.getElementById('workoutCount').textContent=history.length;
+
+ document.getElementById('history').innerHTML=history.length?
+
+ history.map(h=>`<div class="exercise"><b>${h.name}</b><span class="muted">${h.date}</span></div>`).join(''):
+
+ 'No workouts logged yet.';
+
+}
+
+const habits=['Get some movement','Drink water regularly','Eat balanced meals','Get enough rest'];
+
+function renderHabits(){
+
+ let checked=get('habits',{});
+
+ document.getElementById('dailyHabits').innerHTML=habits.map((h,i)=>
+
+ `<div class="exercise"><label>${h}</label><input class="check" type="checkbox" ${checked[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"></div>`
+
+ ).join('');
+
+ document.getElementById('completed').textContent=Object.values(checked).filter(Boolean).length+' / 4';
+
+}
+
+function toggleHabit(i,value){
+
+ let checked=get('habits',{});
+
+ checked[i]=value;set('habits',checked);renderHabits();
+
+}
+
+document.getElementById('mealPhoto').addEventListener('change',e=>{
+
+ let file=e.target.files[0];
+
+ if(file){
+
+ let img=document.getElementById('preview');
+
+ img.src=URL.createObjectURL(file);
+
+ img.style.display='block';
+
+ }
+
+});
+
+function saveMeal(){
+
+ let name=document.getElementById('mealName').value.trim();
+
+ if(!name){alert('Enter your meal first.');return}
+
+ let meals=get('meals',[]);
+
+ meals.unshift({name,date:new Date().toLocaleDateString()});
+
+ set('meals',meals);
+
+ document.getElementById('mealName').value='';
+
+ renderMeals();
+
+ alert('Meal saved!');
+
+}
+
+function renderMeals(){
+
+ let meals=get('meals',[]);
+
+ document.getElementById('mealList').innerHTML=meals.length?
+
+ meals.map(m=>`<div class="card"><b>${m.name}</b><p class="muted">${m.date}</p></div>`).join(''):
+
+ '<p class="muted">Your meals will appear here.</p>';
+
+}
+
+function saveProfile(){
+
+ set('profile',{name:document.getElementById('username').value,favorite:document.getElementById('favorite').value});
+
+ document.getElementById('profileMessage').textContent='Profile saved!';
+
+}
+
+function loadProfile(){
+
+ let p=get('profile',{});
+
+ document.getElementById('username').value=p.name||'';
+
+ document.getElementById('favorite').value=p.favorite||'Full body';
+
+}
+
+renderWorkouts();
+
+renderHabits();
+
+renderMeals();
+
+renderProgress();
+
+loadProfile();
+
+</script>
+
+</body>
+
+</html>
