@@ -1044,7 +1044,13 @@ function toggleHabit(i,on) {
   putData("ip_habits",checked);
 
 }
+document.getElementById("progressWorkouts").textContent =
 
+  JSON.parse(localStorage.getItem("ip_workouts") || "[]").length;
+
+document.getElementById("progressActivities").textContent =
+
+  JSON.parse(localStorage.getItem("ip_activities") || "[]").length;
 function updateHome() {
 
   document.getElementById("workoutCount").textContent=getData("ip_workouts",[]).length;
